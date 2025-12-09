@@ -43,14 +43,14 @@ The app may not be suitable for public use purposes.
 ```
 git clone https://github.com/Fulipe/SVCloudUI.git
 ```
-2. Install the required dependencies:  
-```
-npm install
-```
-3. Go to the `/SVCloudUI` directory  
+2. Go to the `/SVCloudUI` directory  
 ```
 cd SVCloudUI
 ```  
+3. Install the required dependencies:  
+```
+npm install
+```
 4. Create a `.env` file to config the root directory and app listening port
 ```
 touch .env
