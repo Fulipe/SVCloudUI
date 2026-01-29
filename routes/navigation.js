@@ -1,8 +1,9 @@
-const express = require('express');
-const fileController = require('../controllers/fileController');
-const router = express.Router();
+import express from 'express'
+import {mkdir, mkdirPost} from '../controllers/fileController.js';
 
-router.get('/createdir', fileController.mkdir);
-router.post('/createdir', fileController.mkdirPost);
+export const navigation = express.Router();
 
-module.exports = router;
+navigation.get('/createdir', mkdir);
+navigation.post('/createdir', mkdirPost);
+
+export default navigation;

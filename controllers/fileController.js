@@ -1,8 +1,7 @@
-require('dotenv').config()
-const FileService = require('../services/fileServices.js');
-const UrlHistory = require('../services/urlHistory.js');
-const path = require('path');
-const multer  = require('multer')
+import FileService from '../services/fileServices.js';
+import UrlHistory from '../services/urlHistory.js';
+import path from 'path';
+import multer from 'multer';
 
 var root = process.env.root
 const urlHistory = new UrlHistory();
@@ -12,7 +11,7 @@ const fileService = new FileService(root)
 var dirAtualDisplayed = ''
 
 //lists directories
-exports.listfolders = (req, res) => {
+export const listfolders = (req, res) => {
     try {
 
         //manda só req.path porque o sistema já tem '/data' como diretorio base
@@ -42,7 +41,7 @@ exports.listfolders = (req, res) => {
 }; 
 
 //GET METHOD: create directories
-exports.mkdir = (req,res) => {
+export const mkdir = (req,res) => {
     try{
         //split aos dirs nos "/" para segmentar os links 
         const dirSplit = dirAtualDisplayed == "/" ? dirAtualDisplayed.split('') : dirAtualDisplayed.split('/')
@@ -60,7 +59,7 @@ exports.mkdir = (req,res) => {
 };
 
 //POST METHOD: create directories
-exports.mkdirPost = (req,res) =>{
+export const mkdirPost = (req,res) =>{
     try{
         //vai buscar apenas req.path guardado
         const dirAtual = urlHistory.getCurrentPath() 
@@ -96,7 +95,7 @@ exports.mkdirPost = (req,res) =>{
 }
 
 //Delete
-exports.delete = (req,res) =>{
+export const delDir = (req,res) =>{
     try {
         const dirAtual = urlHistory.getCurrentPath()
         fileService.delete(req.body.path, dirAtual)
@@ -110,7 +109,7 @@ exports.delete = (req,res) =>{
 }
 
 //Edit
-exports.edit = (req,res) =>{
+export const edit = (req,res) =>{
     try {        
         const dirAtual = urlHistory.getCurrentPath() 
         const oldName = req.body.oldName
@@ -127,7 +126,7 @@ exports.edit = (req,res) =>{
 }
 
 //Download Files
-exports.getfile = (req, res) => {
+export const getfile = (req, res) => {
     try {        
         const dirAtual = urlHistory.getCurrentPath()
         console.log(req.path)
@@ -142,7 +141,7 @@ exports.getfile = (req, res) => {
 }
 
 //GET METHOD: Upload Files
-exports.uploadFile = (req,res) =>{
+export const uploadFile = (req,res) =>{
     try{
         //split aos dirs nos "/" para segmentar os links 
         const dirSplit = dirAtualDisplayed == "/" ? dirAtualDisplayed.split('') : dirAtualDisplayed.split('/')
@@ -175,11 +174,11 @@ const storage = multer.diskStorage({
 })
 const upload = multer({storage})
 
-exports.multerUpload = upload.single('file');
+export const multerUpload = upload.single('file');
 //#endregion
 
 //POST METHOD: Upload Files
-exports.uploadFilePost = (req, res) => {
+export const uploadFilePost = (req, res) => {
     try{
         const dirAtual = urlHistory.getCurrentPath()
         console.log(req.file)

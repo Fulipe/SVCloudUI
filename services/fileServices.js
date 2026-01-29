@@ -1,5 +1,5 @@
-const fs = require('fs');
-const path = require('path');
+import * as fs from 'node:fs';
+import path from 'path';
 
 class FileService{
     constructor(baseDir){
@@ -82,5 +82,4 @@ class FileService{
     }
 
 }
-
-module.exports = FileService
+export default FileService

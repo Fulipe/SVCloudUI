@@ -40,5 +40,4 @@ class UrlHistory {
     }
 
 }
-
-module.exports = UrlHistory
+export default UrlHistory

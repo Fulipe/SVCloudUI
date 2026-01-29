@@ -1,10 +1,11 @@
-const express = require('express');
-const fileController = require('../controllers/fileController');
-const router = express.Router();
+import express from 'express'
+import {uploadFile, uploadFilePost, multerUpload, getfile} from '../controllers/fileController.js';
 
-router.get('/uploadFile', fileController.uploadFile);
-router.post('/uploadFile', fileController.multerUpload, fileController.uploadFilePost);
+export const files = express.Router();
 
-router.get('/*', fileController.getfile);
+files.get('/uploadFile', uploadFile);
+files.post('/uploadFile', multerUpload, uploadFilePost);
 
-module.exports = router;
+files.get('/*', getfile);
+
+export default files;

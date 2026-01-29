@@ -1,15 +1,16 @@
-const express = require('express');
-const fileController = require('../controllers/fileController');
-const router = express.Router();
+import express from 'express'
+import {listfolders, delDir, edit} from '../controllers/fileController.js';
+
+export const listingDirectories = express.Router();
 
 
-router.get('/', fileController.listfolders);
+listingDirectories.get('/', listfolders);
 
-router.get('/*', fileController.listfolders);
+listingDirectories.get('/*', listfolders);
 
-router.post('/delete', fileController.delete);
+listingDirectories.post('/delete', delDir);
 
-router.post('/edit', fileController.edit);
+listingDirectories.post('/edit', edit);
 
 
-module.exports = router;
+export default listingDirectories;

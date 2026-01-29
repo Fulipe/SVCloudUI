@@ -1,9 +1,10 @@
 {
 	"name": "server-ui-app",
-	"main": "mainApp.js",
+	"main": "server/server.js",
 	"scripts": {
-		"start": "node mainApp.js"
+		"start": "node ."
 	},
+	"type": "module",
 	"dependencies": {
 		"bootstrap": "5.3.3",
 		"bootstrap-icons": "^1.11.3",
